@@ -1,0 +1,203 @@
+intex.htmlHtml
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pooja 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins, Arial;
+  background:#ffc0cb;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  text-align:center;
+}
+
+.hidden{display:none;}
+
+button{
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.next{
+  position:fixed;
+  bottom:15px;
+  left:15px;
+  background:white;
+  color:#ff3f6c;
+}
+
+.envelope{
+  width:160px;
+  height:110px;
+  background:#ff4d6d;
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+}
+.envelope span{
+  font-size:36px;
+}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+.letter-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  padding:20px;
+}
+.letter{
+  background:#ff1e4d;
+  color:white;
+  padding:18px;
+  border-radius:12px;
+}
+
+.popup{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.popup div{
+  background:#ffd6e0;
+  color:#333;
+  padding:25px;
+  border-radius:15px;
+  max-width:90%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="p1">
+  <div class="envelope" onclick="go(2)">
+    <span>💖</span>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="hidden">
+  <h1>HI BABYYYYY 💕</h1>
+  <button class="next" onclick="go(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="hidden">
+  <h1>WILL U BE MY VALENTINE??? 💖</h1>
+  <br>
+  <button onclick="go(4)">YES 🥺</button>
+  <button id="noBtn">NO 😭</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="p4" class="hidden">
+  <h1>💑</h1>
+  <p>Love, kisses & forever 💕</p>
+  <button class="next" onclick="go(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="p5" class="hidden">
+  <h2>Open My Letters ❤️</h2>
+  <div class="letter-grid">
+    <div class="letter" onclick="openPop(1)">Letter 1</div>
+    <div class="letter" onclick="openPop(2)">Letter 2</div>
+    <div class="letter" onclick="openPop(3)">Letter 3</div>
+    <div class="letter" onclick="openPop(4)">Letter 4</div>
+    <div class="letter" onclick="openPop(5)">Letter 5</div>
+    <div class="letter" onclick="go(6)">Letter 6</div>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div id="p6" class="hidden">
+  <h2>THANK YOU FOR BEING MY VALENTINE 💖</h2>
+  <p>I LOVE YOU SOOO MUCH POOJA 😭💕</p>
+  <p>YOU’RE MY LOML 💍💞</p>
+  <p>MWAHHHH 😘😘😘</p>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup hidden">
+  <div>
+    <p id="popText"></p>
+    <br>
+    <button onclick="closePop()">Close 💗</button>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll("div[id^='p']").forEach(p=>p.classList.add("hidden"));
+  document.getElementById("p"+n).classList.remove("hidden");
+}
+
+// NO button escape
+document.getElementById("noBtn").onclick=function(){
+  this.style.position="absolute";
+  this.style.left=Math.random()*80+"%";
+  this.style.top=Math.random()*80+"%";
+}
+
+// Floating hearts
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+// Letters content
+const letters=[
+`Pooja, I just want you to know that I love you more than I ever thought I could love someone. My days feel brighter because of you, and even the smallest thought of you makes me smile like an idiot. You’re not just someone I love, you’re someone my heart chose without any doubt. Loving you feels natural, easy, and so right.`,
+
+`Pooja, the way you make me feel safe, comfortable, and cared for is something I’ve never felt before. With you, I don’t have to pretend or hide anything. You make me feel loved in the softest ways, and being with you feels like home to my heart.`,
+
+`Pooja, you are genuinely so beautiful — not just how you look, but the way you smile, talk, and exist. Your smile fixes my worst days, and your presence makes everything better. To me, you’ll always be the prettiest girl in the world, inside and out.`,
+
+`Pooja, what we have is precious to me, and I never want to lose it. You and I mean so much to each other, and I want us to hold on through everything. I don’t want an ending — I want us, always.`,
+
+`Pooja, I want us to grow together, learn together, and choose each other every single day. I want us to support each other and protect what we have. No matter what life brings, I want you by my side, always trying for us.`
+];
+
+function openPop(i){
+  document.getElementById("popText").innerText=letters[i-1];
+  document.getElementById("popup").classList.remove("hidden");
+}
+function closePop(){
+  document.getElementById("popup").classList.add("hidden");
+}
+</script>
+
+</body>
+</html>
